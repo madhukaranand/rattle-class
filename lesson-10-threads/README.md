@@ -1,6 +1,6 @@
 # Lesson 10: Threads, locks and proving no deadlock
 
-Video: https://www.youtube.com/watch?v=None
+Video: https://www.youtube.com/watch?v=dx78xSWgEe4
 
 A plain `Mutex` needs no proofs, and `lock()` and `join()` need no `unwrap()`, but it may deadlock. A `Mutex<T, Leveled>` gives each lock a level, a ghost argument of `Mutex::with_level` set in `proofs/Invariants.antt`. You prove that locks are taken from the highest level to the lowest and that each guard is dropped or unlocked. Only a program whose `main` is `#[total]` is proved free of deadlock, and such a `main` can't read or write.
 
