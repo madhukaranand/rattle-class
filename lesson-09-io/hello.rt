@@ -1,0 +1,5 @@
+// written for this class
+#[unconfined]
+fn main() {
+    println!("Hello from Rattle");
+}

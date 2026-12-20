@@ -16,6 +16,7 @@ Playlist: https://www.youtube.com/playlist?list=PLcZtAXk0yElk
 | 6 | Operators need proofs | [watch](https://www.youtube.com/watch?v=xNERbQ_mUg4) | [lesson-06-operators](./lesson-06-operators) |
 | 7 | A whole crate, from Bazel file to passing build | [watch](https://www.youtube.com/watch?v=c8cxEcXd3qs) | [lesson-07-whole-crate](./lesson-07-whole-crate) |
 | 8 | Starting from Rust with the Rust dialect | [watch](https://www.youtube.com/watch?v=vQFTYtEPIk8) | [lesson-08-rust-dialect](./lesson-08-rust-dialect) |
+| 9 | Printing, IO and unconfined code | [watch](https://www.youtube.com/watch?v=ufKyQkhadq4) | [lesson-09-io](./lesson-09-io) |
 
 ## Before you start
 
