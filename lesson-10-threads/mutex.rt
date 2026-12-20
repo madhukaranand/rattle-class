@@ -1,0 +1,4 @@
+// written for this class
+let m = Mutex::new(0);
+let mut g = m.lock();   // no unwrap()
+*g += 1;

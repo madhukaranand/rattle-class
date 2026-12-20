@@ -1,0 +1,41 @@
+// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+// Excerpt from rattle/tests/programs/counter/src/main.rt
+
+//! Two threads count, both under a lock and with an atomic. No count is lost, and no thread waits forever.
+
+mod counters;
+
+use std::sync::{Leveled, Mutex};
+use std::thread;
+use counters::{AtomicCounter, Part, Share, Tally};
+
+fn count<Brand>(
+    locked: &Mutex<Tally<Brand>, Leveled>,
+    atomic: &AtomicCounter,
+    shares: (Part<Brand>, Share),
+) -> (Part<Brand>, Share)
+    requires { specs.AreUnused atomic.now shares }
+    ensures { result ≡ specs.counted 50 shares }
+    total_if { specs.MayLock locked.now this-call.lock_limit }
+    panics_only_if { ⊥ }
+{
+    let (mut of_locked, mut of_atomic) = shares;
+    let mut done = 0;
+    while done < 50 {
+        let mut guard = locked.lock();
+        of_locked = guard.add_one(of_locked);
+        guard.unlock();
+
+        of_atomic = atomic.add_one(of_atomic);
+        done += 1;
+    }
+    (of_locked, of_atomic)
+}
+
+// Contract only; the body runs count on two threads with thread::join.
+fn count_on_two_threads<Brand>(tally: Tally<Brand>, left: Part<Brand>, right: Part<Brand>) -> u32
+    requires { specs.AreNewShares (0, 1) left right }
+    ensures { result ≡ 200 }
+    total_if { 2 < this-call.lock_limit }
+    panics_only_if { ⊥ }
