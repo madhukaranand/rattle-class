@@ -1,0 +1,6 @@
+// written for this class around the guide's prove! example
+fn half_sum(a: u8, b: u8) -> u8 {
+    let (left, right) = (a / 2, b / 2);
+    prove! { left + right < 256 };
+    left + right
+}

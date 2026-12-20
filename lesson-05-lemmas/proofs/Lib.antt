@@ -1,0 +1,5 @@
+pub below-append : (limit : ℕ) (xs ys : List ℕ) → below limit (xs ++ ys) ≡ below limit xs ++ below limit ys
+below-append _ [] _ = refl
+below-append limit (x ∷ xs) ys = grind (append_assoc, below-append limit xs ys)
+
+pub ruleset default_tactic = (auto, append-nil, append_assoc, below-append)

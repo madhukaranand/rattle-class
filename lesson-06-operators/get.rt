@@ -1,0 +1,6 @@
+// written for this class
+fn get(xs: &[u32], i: usize) -> u32
+    requires { i < length xs.now }
+{
+    xs[i]
+}

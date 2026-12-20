@@ -1,0 +1,5 @@
+-- imports omitted in the reference; see lesson 7's specs/Lib.antt for a full import block
+
+abbrev pub above : ℕ → List ℕ → ℕ
+above _ [] = 0
+above limit (x ∷ rest) = cond (ltb limit x) 1 0 + above limit rest

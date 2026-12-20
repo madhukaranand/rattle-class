@@ -1,0 +1,18 @@
+// A closure with a contract
+let next = |n: u8| -> u8
+    requires { n < 9 }
+    ensures { result ≡ n + 1 }
+{ n + 1 };
+
+// &mut: x.old is the value at the call, x.new the value when the borrow ends
+pub fn push(&mut self, value: T)
+    ensures { self.new ≡ self.old ++ [ value ] }
+
+// From the Stack<T> example (slots: [Slot<T>; 8], len: usize)
+pub fn pop(&mut self) -> T
+    requires { 0 < length self.old }
+    ensures { self.old ≡ self.new ++ [ result ] }
+{
+    self.len -= 1;
+    self.slots[self.len].take()
+}
